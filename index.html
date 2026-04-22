@@ -1,0 +1,2710 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>蒋一畅 | 个人网站</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Serif+SC:wght@500;700&display=swap');
+
+    :root {
+      --bg: #140f0c;
+      --bg-deep: #090705;
+      --surface: rgba(53, 36, 26, 0.56);
+      --surface-strong: rgba(27, 19, 14, 0.84);
+      --surface-soft: rgba(247, 224, 187, 0.08);
+      --line: rgba(235, 196, 134, 0.15);
+      --line-strong: rgba(238, 205, 149, 0.3);
+      --text: #f6ead3;
+      --muted: rgba(234, 216, 190, 0.74);
+      --soft: rgba(217, 191, 156, 0.56);
+      --accent: #d9b06c;
+      --accent-strong: #efc987;
+      --accent-soft: rgba(217, 176, 108, 0.22);
+      --shadow: 0 24px 80px rgba(0, 0, 0, 0.36);
+      --radius-xl: 32px;
+      --radius-lg: 24px;
+      --radius-md: 18px;
+      --content-width: min(1240px, calc(100vw - 88px));
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Manrope', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 18% 18%, rgba(178, 122, 73, 0.18), transparent 28%),
+        radial-gradient(circle at 84% 24%, rgba(119, 76, 44, 0.16), transparent 26%),
+        radial-gradient(circle at 50% 70%, rgba(47, 28, 20, 0.48), transparent 42%),
+        linear-gradient(180deg, #2a1d16 0%, #140f0c 45%, #090705 100%);
+      overflow-x: hidden;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -3;
+    }
+
+    body::before {
+      background:
+        radial-gradient(circle at 50% 12%, rgba(251, 231, 191, 0.12), transparent 24%),
+        linear-gradient(180deg, rgba(12, 9, 7, 0), rgba(12, 9, 7, 0.52) 58%, rgba(9, 7, 5, 0.9));
+    }
+
+    body::after {
+      opacity: 0.22;
+      background-image:
+        linear-gradient(rgba(244, 220, 178, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(244, 220, 178, 0.03) 1px, transparent 1px);
+      background-size: 160px 160px;
+      mask-image: radial-gradient(circle at center, black 48%, transparent 94%);
+      z-index: -2;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .site-header {
+      position: fixed;
+      top: 24px;
+      left: 0;
+      width: 100%;
+      z-index: 120;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-inline: clamp(18px, 3vw, 42px);
+      pointer-events: none;
+    }
+
+    .header-brand,
+    .menu-toggle {
+      pointer-events: auto;
+    }
+
+    .nav-shell {
+      display: none !important;
+    }
+
+    .header-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 10px 16px 10px 12px;
+      min-height: 62px;
+      border-radius: 999px;
+      border: 1px solid rgba(238, 205, 149, 0.14);
+      background:
+        linear-gradient(135deg, rgba(255, 242, 220, 0.06), rgba(217, 176, 108, 0.02)),
+        rgba(24, 16, 12, 0.42);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.18);
+    }
+
+    .header-brand-mark {
+      min-width: 86px;
+      height: 42px;
+      padding: 0 14px;
+      display: grid;
+      place-items: center;
+      border-radius: 999px;
+      border: 1px solid rgba(242, 208, 153, 0.18);
+      background: linear-gradient(135deg, rgba(255, 240, 214, 0.14), rgba(217, 176, 108, 0.12));
+      box-shadow:
+        inset 0 1px 0 rgba(255, 245, 225, 0.16),
+        0 10px 24px rgba(0, 0, 0, 0.16);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .header-brand-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .header-brand-copy > strong,
+    .header-brand-copy > span {
+      display: block;
+      white-space: nowrap;
+    }
+
+    .header-brand-copy > strong {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .header-brand-copy > span {
+      font-size: 0.72rem;
+      color: var(--soft);
+      letter-spacing: 0.08em;
+    }
+
+    .menu-toggle {
+      position: relative;
+      width: 62px;
+      height: 62px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(238, 205, 149, 0.16);
+      border-radius: 20px;
+      background:
+        linear-gradient(135deg, rgba(255, 243, 220, 0.06), rgba(217, 176, 108, 0.04)),
+        rgba(21, 14, 11, 0.62);
+      color: var(--text);
+      cursor: pointer;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.18);
+      transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+    }
+
+    .menu-toggle:hover {
+      transform: translateY(-2px);
+      border-color: rgba(239, 201, 135, 0.28);
+      background:
+        linear-gradient(135deg, rgba(255, 244, 224, 0.09), rgba(217, 176, 108, 0.08)),
+        rgba(32, 22, 16, 0.82);
+    }
+
+    .menu-toggle-lines {
+      position: relative;
+      width: 24px;
+      height: 18px;
+      display: inline-flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .menu-toggle-lines span {
+      display: block;
+      width: 100%;
+      height: 2px;
+      border-radius: 999px;
+      background: currentColor;
+      transition: transform 0.28s ease, opacity 0.28s ease;
+    }
+
+    body.menu-open {
+      overflow: hidden;
+    }
+
+    body.menu-open .menu-toggle-lines span:nth-child(1) {
+      transform: translateY(8px) rotate(45deg);
+    }
+
+    body.menu-open .menu-toggle-lines span:nth-child(2) {
+      opacity: 0;
+    }
+
+    body.menu-open .menu-toggle-lines span:nth-child(3) {
+      transform: translateY(-8px) rotate(-45deg);
+    }
+
+    .menu-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 110;
+      display: grid;
+      place-items: center;
+      padding: 106px clamp(18px, 3vw, 42px) 30px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.32s ease, visibility 0.32s ease;
+    }
+
+    .menu-overlay::before,
+    .menu-overlay::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .menu-overlay::before {
+      background:
+        linear-gradient(180deg, rgba(12, 9, 7, 0.78), rgba(12, 9, 7, 0.94)),
+        radial-gradient(circle at 22% 18%, rgba(217, 176, 108, 0.16), transparent 26%),
+        radial-gradient(circle at 78% 72%, rgba(160, 109, 67, 0.18), transparent 28%);
+    }
+
+    .menu-overlay::after {
+      background-image:
+        linear-gradient(rgba(244, 220, 178, 0.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(244, 220, 178, 0.05) 1px, transparent 1px);
+      background-size: 48px 48px;
+      opacity: 0.34;
+    }
+
+    .menu-overlay.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .menu-panel {
+      position: relative;
+      width: min(1280px, 100%);
+      min-height: min(760px, calc(100vh - 154px));
+      padding: clamp(26px, 4vw, 42px);
+      border-radius: 38px;
+      border: 1px solid rgba(238, 205, 149, 0.14);
+      background:
+        linear-gradient(135deg, rgba(255, 244, 225, 0.05), rgba(217, 176, 108, 0.03)),
+        rgba(20, 14, 11, 0.84);
+      box-shadow: 0 34px 90px rgba(0, 0, 0, 0.34);
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(320px, 0.72fr);
+      gap: clamp(28px, 4vw, 44px);
+      overflow: hidden;
+    }
+
+    .menu-panel::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 28% 18%, rgba(239, 201, 135, 0.08), transparent 22%),
+        radial-gradient(circle at 78% 78%, rgba(160, 109, 67, 0.1), transparent 28%);
+      pointer-events: none;
+    }
+
+    .menu-nav,
+    .menu-preview {
+      position: relative;
+      z-index: 1;
+    }
+
+    .menu-nav {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-width: 0;
+    }
+
+    .menu-caption {
+      margin-bottom: 22px;
+      font-size: 0.78rem;
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+      color: rgba(239, 214, 172, 0.56);
+    }
+
+    .menu-list {
+      list-style: none;
+      display: grid;
+      gap: clamp(10px, 1.2vw, 16px);
+    }
+
+    .menu-link {
+      display: grid;
+      grid-template-columns: 56px minmax(0, 1fr);
+      align-items: end;
+      gap: clamp(16px, 2vw, 22px);
+      padding: 8px 0;
+      color: inherit;
+      transition: transform 0.28s ease;
+    }
+
+    .menu-link:hover,
+    .menu-link:focus-visible {
+      transform: translateX(6px);
+      outline: none;
+    }
+
+    .menu-link-kicker {
+      font-size: 0.96rem;
+      letter-spacing: 0.22em;
+      color: rgba(239, 214, 172, 0.78);
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      line-height: 1.15;
+    }
+
+    .menu-link-text {
+      display: inline-block;
+      font-size: clamp(3rem, 7vw, 6.4rem);
+      line-height: 0.9;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: rgba(246, 234, 211, 0.38);
+      text-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
+      transition: color 0.28s ease, transform 0.28s ease, text-shadow 0.28s ease;
+    }
+
+    .menu-link:hover .menu-link-text,
+    .menu-link:focus-visible .menu-link-text,
+    .menu-link.active .menu-link-text {
+      color: var(--text);
+      transform: translateX(8px);
+      text-shadow:
+        0 0 0 rgba(0, 0, 0, 0),
+        12px 0 0 rgba(217, 176, 108, 0.9);
+    }
+
+    .menu-link.active .menu-link-kicker {
+      color: var(--accent-strong);
+    }
+
+    .menu-preview {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+      padding-left: clamp(18px, 2.6vw, 28px);
+      border-left: 1px solid rgba(238, 205, 149, 0.12);
+    }
+
+    .menu-preview-label {
+      font-size: 0.82rem;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: rgba(239, 214, 172, 0.54);
+    }
+
+    .menu-preview-title {
+      margin-top: 16px;
+      font-size: clamp(2.4rem, 5vw, 4.4rem);
+      line-height: 0.95;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .menu-preview-desc {
+      margin-top: 18px;
+      max-width: 30rem;
+      font-size: 1rem;
+      line-height: 1.9;
+      color: var(--muted);
+    }
+
+    .menu-preview-card {
+      padding: 24px;
+      border-radius: 28px;
+      border: 1px solid rgba(238, 205, 149, 0.12);
+      background:
+        linear-gradient(180deg, rgba(255, 244, 224, 0.04), rgba(217, 176, 108, 0.02)),
+        rgba(33, 22, 17, 0.48);
+      box-shadow: inset 0 1px 0 rgba(255, 245, 225, 0.06);
+    }
+
+    .menu-preview-meta {
+      font-size: 0.78rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(239, 214, 172, 0.48);
+    }
+
+    .menu-preview-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .menu-preview-tags span {
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(238, 205, 149, 0.12);
+      background: rgba(217, 176, 108, 0.08);
+      color: var(--muted);
+      font-size: 0.84rem;
+      letter-spacing: 0.04em;
+    }
+
+    .menu-preview-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      margin-top: 22px;
+      min-height: 56px;
+      padding: 0 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(238, 205, 149, 0.14);
+      background: rgba(49, 33, 23, 0.86);
+      color: var(--text);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: transform 0.28s ease, background 0.28s ease, border-color 0.28s ease;
+    }
+
+    .menu-preview-button:hover {
+      transform: translateY(-2px);
+      background: rgba(81, 53, 35, 0.94);
+      border-color: rgba(239, 201, 135, 0.24);
+    }
+
+    /* Shoujin-inspired wordmark for 蒋一畅. */
+    .name-wordmark {
+      --name-size: 1em;
+      --name-gap: 0.06em;
+      display: inline-flex;
+      align-items: flex-end;
+      gap: var(--name-gap);
+      font-family: 'FZShouJinShu-S10S', '方正瘦金书简体', '华文宋体', 'STSong', 'SimSun', 'Noto Serif SC', serif;
+      font-weight: 400;
+      letter-spacing: 0;
+      line-height: 1;
+      white-space: nowrap;
+      text-rendering: optimizeLegibility;
+    }
+
+    .name-char {
+      position: relative;
+      display: inline-block;
+      font-size: var(--name-size);
+      line-height: 1;
+      padding: 0;
+      color: var(--text);
+      text-shadow:
+        0 1px 0 rgba(255, 245, 225, 0.24),
+        0 10px 22px rgba(0, 0, 0, 0.24);
+      transform-origin: center 70%;
+    }
+
+    .name-char::before,
+    .name-char::after {
+      content: none;
+    }
+
+    .name-char-jiang {
+      transform: scaleX(0.88) skewX(-11deg);
+    }
+
+    .name-char-yi {
+      transform: translateY(-0.02em) scaleX(0.58) skewX(-14deg);
+      margin-inline: 0.04em;
+    }
+
+    .name-char-chang {
+      transform: scaleX(0.9) skewX(-10deg);
+    }
+
+    .name-wordmark-brand {
+      --name-size: 0.92rem;
+      --name-gap: 0.02em;
+    }
+
+    .name-wordmark-nav {
+      --name-size: 1.28rem;
+      --name-gap: 0.02em;
+    }
+
+    .nav-list {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      list-style: none;
+      padding: 6px;
+      border-radius: 999px;
+      background: rgba(33, 22, 17, 0.28);
+      border: 1px solid rgba(242, 209, 155, 0.08);
+    }
+
+    .nav-link {
+      padding: 12px 20px;
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      transition: background 0.28s ease, color 0.28s ease, transform 0.28s ease;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--text);
+      background: rgba(46, 30, 21, 0.82);
+      transform: translateY(-1px);
+    }
+
+    .nav-cta {
+      padding: 12px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(238, 205, 150, 0.12);
+      background: rgba(51, 34, 24, 0.42);
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      transition: background 0.28s ease, border-color 0.28s ease;
+    }
+
+    .nav-cta:hover {
+      background: rgba(75, 49, 33, 0.9);
+      border-color: rgba(239, 201, 135, 0.24);
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 180px 0 128px;
+      overflow: hidden;
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero::before {
+      inset: 12% 10% auto;
+      height: 58vh;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(230, 196, 139, 0.18), transparent 62%);
+      filter: blur(34px);
+      opacity: 0.88;
+    }
+
+    .hero::after {
+      inset: auto 5% 2% auto;
+      width: min(36vw, 420px);
+      height: min(36vw, 420px);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(160, 109, 67, 0.18), transparent 70%);
+      filter: blur(18px);
+      opacity: 0.85;
+    }
+
+    .hero-backdrop {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(180deg, rgba(86, 55, 33, 0.24) 0%, rgba(28, 18, 13, 0.4) 52%, rgba(8, 6, 5, 0.82) 100%),
+        radial-gradient(circle at 50% 20%, rgba(247, 225, 181, 0.14), transparent 24%),
+        linear-gradient(180deg, #38251b 0%, #18100c 48%, #090705 100%);
+    }
+
+    .hero-backdrop::before,
+    .hero-backdrop::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .hero-backdrop::before {
+      background:
+        radial-gradient(circle at 54% 22%, rgba(247, 228, 189, 0.16), transparent 18%),
+        radial-gradient(circle at 22% 36%, rgba(190, 136, 90, 0.12), transparent 24%);
+      opacity: 0.78;
+    }
+
+    .hero-backdrop::after {
+      background:
+        linear-gradient(180deg, rgba(255, 245, 225, 0.04), transparent 18%, transparent 76%, rgba(0, 0, 0, 0.34)),
+        radial-gradient(circle at 50% 18%, rgba(239, 201, 135, 0.08), transparent 30%);
+      mix-blend-mode: screen;
+      opacity: 0.42;
+    }
+
+    .hero-waves {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      opacity: 0.96;
+      mix-blend-mode: screen;
+      mask-image: linear-gradient(180deg, transparent 0%, transparent 28%, rgba(0, 0, 0, 0.2) 42%, black 58%, black 100%);
+      -webkit-mask-image: linear-gradient(180deg, transparent 0%, transparent 28%, rgba(0, 0, 0, 0.2) 42%, black 58%, black 100%);
+    }
+
+    .hero-wave-path {
+      fill: none;
+      stroke: rgba(238, 201, 135, 0.24);
+      stroke-width: 0.72;
+      stroke-linecap: round;
+      filter: drop-shadow(0 0 6px rgba(217, 176, 108, 0.08));
+    }
+
+    .terrain {
+      position: absolute;
+      inset: auto 0 0;
+      height: 34vh;
+      background:
+        linear-gradient(180deg, rgba(223, 180, 112, 0) 0%, rgba(65, 41, 28, 0.12) 26%, rgba(9, 7, 5, 0.82) 100%);
+      opacity: 0.98;
+      z-index: 2;
+    }
+
+    .container {
+      width: var(--content-width);
+      margin: 0 auto;
+      padding-inline: clamp(18px, 3vw, 42px);
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(320px, 420px);
+      align-items: center;
+      gap: 36px;
+      padding-left: clamp(10px, 2.8vw, 36px);
+    }
+
+    .hero-copy {
+      max-width: min(760px, 100%);
+    }
+
+    .hero-portrait-wrap {
+      position: relative;
+      justify-self: end;
+      width: min(100%, 420px);
+      opacity: 0;
+      animation: fadeUp 0.95s 0.55s forwards;
+    }
+
+    .hero-portrait-wrap::before,
+    .hero-portrait-wrap::after {
+      content: "";
+      position: absolute;
+      inset: auto;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero-portrait-wrap::before {
+      top: 8%;
+      left: -10%;
+      width: 54%;
+      height: 22%;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(239, 201, 135, 0.24), transparent 72%);
+      filter: blur(10px);
+      opacity: 0.9;
+    }
+
+    .hero-portrait-wrap::after {
+      right: -8%;
+      bottom: 6%;
+      width: 36%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      border: 1px solid rgba(239, 201, 135, 0.18);
+      background: radial-gradient(circle at 30% 30%, rgba(255, 240, 214, 0.16), rgba(217, 176, 108, 0.03));
+      box-shadow: 0 18px 34px rgba(0, 0, 0, 0.18);
+    }
+
+    .hero-portrait-card {
+      position: relative;
+      z-index: 1;
+      border-radius: min(36px, 8vw);
+      padding: clamp(12px, 1.8vw, 18px);
+      background:
+        linear-gradient(145deg, rgba(255, 241, 217, 0.12), rgba(217, 176, 108, 0.03)),
+        rgba(20, 13, 10, 0.6);
+      border: 1px solid rgba(239, 201, 135, 0.18);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 245, 225, 0.16),
+        0 26px 56px rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      transform-origin: center bottom;
+      animation: portraitFloat 7s ease-in-out infinite;
+    }
+
+    .hero-portrait-card::before {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border-radius: calc(min(36px, 8vw) - 8px);
+      border: 1px solid rgba(255, 241, 217, 0.08);
+      pointer-events: none;
+    }
+
+    .hero-portrait-frame {
+      position: relative;
+      overflow: hidden;
+      border-radius: calc(min(36px, 8vw) - 6px);
+      aspect-ratio: 2 / 3;
+      background:
+        radial-gradient(circle at 50% 18%, rgba(255, 237, 204, 0.28), rgba(81, 51, 32, 0.3) 45%, rgba(20, 12, 8, 0.92) 100%);
+    }
+
+    .hero-portrait-frame::after {
+      content: "";
+      position: absolute;
+      inset: auto 12% 0;
+      height: 24%;
+      background: linear-gradient(180deg, rgba(7, 5, 4, 0), rgba(7, 5, 4, 0.5) 70%, rgba(7, 5, 4, 0.78));
+      pointer-events: none;
+    }
+
+    .hero-portrait-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .hero-portrait-caption {
+      position: absolute;
+      left: clamp(18px, 3vw, 24px);
+      right: clamp(18px, 3vw, 24px);
+      bottom: clamp(18px, 3vw, 24px);
+      z-index: 1;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      color: rgba(250, 239, 219, 0.92);
+    }
+
+    .hero-portrait-caption strong {
+      display: block;
+      font-size: 1rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .hero-portrait-caption span {
+      display: block;
+      margin-top: 6px;
+      font-size: 0.76rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(244, 224, 191, 0.72);
+    }
+
+    .hero-portrait-badge {
+      flex-shrink: 0;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(246, 225, 187, 0.16);
+      background: rgba(31, 21, 15, 0.58);
+      font-size: 0.74rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .hero-meta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.15s forwards;
+      margin-bottom: 6px;
+    }
+
+    .hero-meta::before {
+      content: "";
+      width: 82px;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(239, 201, 135, 0.9), transparent);
+      flex-shrink: 0;
+    }
+
+    .hero-title {
+      line-height: 1;
+      opacity: 0;
+      animation: titleReveal 1.15s 0.3s forwards;
+    }
+
+    .name-wordmark-hero {
+      --name-size: clamp(5rem, 16vw, 8.4rem);
+      --name-gap: clamp(0.12rem, 1vw, 0.32rem);
+      display: inline-flex;
+      align-items: flex-end;
+    }
+
+    .name-wordmark-hero .name-char {
+      color: #f5dfb3;
+      text-shadow:
+        0 1px 0 rgba(255, 246, 224, 0.26),
+        0 14px 34px rgba(0, 0, 0, 0.22);
+    }
+
+    .name-wordmark-hero .name-char-jiang {
+      transform: scaleX(0.88) skewX(-12deg);
+    }
+
+    .name-wordmark-hero .name-char-yi {
+      transform: translateY(-0.03em) scaleX(0.56) skewX(-16deg);
+      margin-inline: 0.08em;
+    }
+
+    .name-wordmark-hero .name-char-chang {
+      transform: scaleX(0.9) skewX(-11deg);
+    }
+
+    .hero-title-note {
+      display: block;
+      margin-top: 14px;
+      font-size: 0.82rem;
+      letter-spacing: 0.36em;
+      text-transform: uppercase;
+      color: rgba(239, 214, 172, 0.54);
+    }
+
+    .hero-lead {
+      max-width: 880px;
+      font-size: clamp(1rem, 1.6vw, 1.2rem);
+      line-height: 2;
+      color: var(--muted);
+      opacity: 0;
+      animation: fadeUp 0.9s 0.65s forwards;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.8s forwards;
+      margin-top: 6px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-width: 180px;
+      padding: 18px 30px;
+      border-radius: 999px;
+      border: 1px solid rgba(238, 205, 149, 0.16);
+      color: var(--text);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: transform 0.3s ease, background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.2);
+    }
+
+    .button-primary {
+      background: rgba(71, 47, 32, 0.82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .button-primary:hover {
+      background: rgba(96, 63, 40, 0.94);
+      border-color: rgba(239, 201, 135, 0.24);
+    }
+
+    .button-secondary {
+      background: transparent;
+      color: var(--muted);
+    }
+
+    .button-secondary:hover {
+      color: var(--text);
+      background: rgba(217, 176, 108, 0.08);
+      border-color: rgba(239, 201, 135, 0.2);
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.95s forwards;
+      margin-top: 12px;
+    }
+
+    .hero-tag {
+      padding: 12px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(236, 199, 140, 0.12);
+      background: rgba(217, 176, 108, 0.05);
+      color: var(--muted);
+      font-size: 0.88rem;
+      letter-spacing: 0.05em;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .hero-scroll {
+      position: absolute;
+      left: 50%;
+      bottom: 44px;
+      transform: translateX(-50%);
+      z-index: 2;
+      color: var(--soft);
+      font-size: 0.78rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hero-scroll::before {
+      content: "";
+      width: 42px;
+      height: 1px;
+      background: rgba(239, 201, 135, 0.26);
+    }
+
+    .section {
+      position: relative;
+      padding: 132px 0;
+    }
+
+    .section::before,
+    .section::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      pointer-events: none;
+    }
+
+    .section::before {
+      height: 54%;
+      background:
+        radial-gradient(circle at 22% 100%, rgba(217, 176, 108, 0.16), transparent 34%),
+        radial-gradient(circle at 78% 100%, rgba(153, 96, 56, 0.13), transparent 28%),
+        linear-gradient(180deg, rgba(255, 208, 151, 0) 0%, rgba(90, 54, 34, 0.14) 44%, rgba(17, 13, 13, 0.42) 100%);
+      z-index: 0;
+    }
+
+    .section::after {
+      top: 0;
+      background:
+        linear-gradient(180deg, rgba(255, 236, 205, 0.05), transparent 26%),
+        radial-gradient(circle at 50% 0%, rgba(239, 201, 135, 0.08), transparent 26%);
+      z-index: 0;
+    }
+
+    .section-shell {
+      position: relative;
+      padding: 58px;
+      border-radius: var(--radius-xl);
+      background:
+        linear-gradient(180deg, rgba(79, 49, 31, 0.42), rgba(17, 12, 10, 0.82)),
+        rgba(18, 13, 11, 0.34);
+      border: 1px solid rgba(239, 201, 135, 0.16);
+      box-shadow:
+        0 28px 80px rgba(0, 0, 0, 0.24),
+        inset 0 1px 0 rgba(255, 238, 210, 0.08);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      overflow: hidden;
+    }
+
+    .section-shell::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at top right, rgba(239, 201, 135, 0.18), transparent 26%),
+        radial-gradient(circle at bottom left, rgba(134, 83, 51, 0.2), transparent 34%);
+      pointer-events: none;
+    }
+
+    .section-shell::after {
+      content: "";
+      position: absolute;
+      inset: auto -6% -4%;
+      height: 34%;
+      background:
+        radial-gradient(circle at 24% 20%, rgba(255, 227, 185, 0.12), transparent 18%),
+        linear-gradient(180deg, rgba(217, 176, 108, 0), rgba(104, 64, 40, 0.24) 40%, rgba(12, 10, 11, 0.52) 100%);
+      clip-path: polygon(0 100%, 0 46%, 18% 62%, 34% 42%, 50% 60%, 68% 38%, 82% 56%, 100% 40%, 100% 100%);
+      pointer-events: none;
+      opacity: 0.9;
+    }
+
+    .section-header {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      gap: 18px;
+      margin-bottom: 54px;
+    }
+
+    .section-label {
+      color: var(--accent);
+      font-size: 0.82rem;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+    }
+
+    .section-title {
+      font-family: 'Noto Serif SC', 'Songti SC', serif;
+      font-size: clamp(2rem, 4vw, 3.6rem);
+      font-weight: 700;
+      line-height: 1.14;
+      max-width: 760px;
+    }
+
+    .section-desc {
+      max-width: 820px;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 2;
+    }
+
+    .experience-grid,
+    .works-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      gap: 28px;
+    }
+
+    .experience-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .card {
+      position: relative;
+      padding: 36px;
+      min-height: 350px;
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(239, 201, 135, 0.14);
+      background:
+        linear-gradient(180deg, rgba(255, 236, 203, 0.09), rgba(255, 255, 255, 0.02)),
+        rgba(35, 24, 19, 0.52);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease, background 0.35s ease;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 46%;
+      background: linear-gradient(180deg, transparent, rgba(24, 16, 12, 0.58));
+      pointer-events: none;
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(135deg, rgba(255, 239, 215, 0.08), transparent 38%),
+        linear-gradient(180deg, transparent 0%, rgba(113, 70, 43, 0.2) 100%);
+      pointer-events: none;
+      opacity: 0.84;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(239, 201, 135, 0.28);
+      background:
+        linear-gradient(180deg, rgba(255, 239, 210, 0.13), rgba(255, 255, 255, 0.03)),
+        rgba(47, 31, 23, 0.58);
+      box-shadow: 0 22px 44px rgba(0, 0, 0, 0.24);
+    }
+
+    .card-index {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 52px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(239, 201, 135, 0.1);
+      color: var(--accent-strong);
+      font-size: 0.86rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 40px;
+    }
+
+    .card h3 {
+      position: relative;
+      z-index: 1;
+      font-size: 1.48rem;
+      margin-bottom: 12px;
+    }
+
+    .card-subtitle {
+      position: relative;
+      z-index: 1;
+      color: var(--soft);
+      font-size: 0.9rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+
+    .card p {
+      position: relative;
+      z-index: 1;
+      color: var(--muted);
+      line-height: 1.95;
+      font-size: 0.98rem;
+    }
+
+    .works-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .competition-section {
+      padding-top: 146px;
+      padding-bottom: 92px;
+    }
+
+    .competition-intro {
+      margin-bottom: 30px;
+    }
+
+    .competition-stage {
+      position: relative;
+      height: calc(100vh - 28px);
+      overflow: hidden;
+    }
+
+    .competition-track {
+      display: flex;
+      align-items: stretch;
+      gap: 26px;
+      width: max-content;
+      min-width: 100%;
+      height: 100%;
+      padding-inline: clamp(20px, 4vw, 52px);
+      will-change: transform;
+    }
+
+    .competition-card {
+      position: relative;
+      flex: 0 0 min(520px, 68vw);
+      min-height: 100%;
+      padding: 34px;
+      border-radius: 30px;
+      border: 1px solid rgba(239, 201, 135, 0.18);
+      background:
+        linear-gradient(180deg, rgba(95, 60, 39, 0.3), rgba(22, 15, 12, 0.84)),
+        rgba(28, 19, 15, 0.48);
+      box-shadow:
+        0 28px 64px rgba(0, 0, 0, 0.24),
+        inset 0 1px 0 rgba(255, 238, 210, 0.08);
+      overflow: hidden;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .competition-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at top right, rgba(239, 201, 135, 0.16), transparent 24%),
+        linear-gradient(180deg, transparent 0%, rgba(86, 52, 34, 0.2) 100%);
+      pointer-events: none;
+    }
+
+    .competition-card::after {
+      content: "";
+      position: absolute;
+      inset: auto -8% -4%;
+      height: 28%;
+      background:
+        radial-gradient(circle at 26% 20%, rgba(255, 229, 186, 0.08), transparent 20%),
+        linear-gradient(180deg, rgba(217, 176, 108, 0), rgba(78, 49, 31, 0.24) 44%, rgba(10, 8, 7, 0.42) 100%);
+      clip-path: polygon(0 100%, 0 56%, 16% 64%, 32% 46%, 50% 62%, 66% 44%, 82% 60%, 100% 48%, 100% 100%);
+      pointer-events: none;
+      opacity: 0.96;
+    }
+
+    .competition-card.featured {
+      flex-basis: min(620px, 78vw);
+    }
+
+    .competition-index {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 74px;
+      padding: 14px 20px;
+      border-radius: 999px;
+      background: rgba(239, 201, 135, 0.1);
+      color: var(--accent-strong);
+      font-size: 0.94rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      position: relative;
+      z-index: 1;
+      margin-bottom: 32px;
+    }
+
+    .competition-card h3 {
+      position: relative;
+      z-index: 1;
+      font-size: clamp(2rem, 3vw, 2.8rem);
+      line-height: 1.08;
+      margin-bottom: 16px;
+      max-width: 12ch;
+    }
+
+    .competition-subtitle {
+      position: relative;
+      z-index: 1;
+      color: var(--soft);
+      font-size: 0.96rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+
+    .competition-card p {
+      position: relative;
+      z-index: 1;
+      max-width: 30rem;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.95;
+      margin-bottom: 28px;
+    }
+
+    .competition-points {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .competition-points span {
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(239, 201, 135, 0.14);
+      background: rgba(217, 176, 108, 0.06);
+      color: var(--muted);
+      font-size: 0.84rem;
+      letter-spacing: 0.04em;
+    }
+
+    .project-card {
+      min-height: 420px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 34px;
+      padding: 40px;
+    }
+
+    .project-top {
+      display: grid;
+      gap: 22px;
+    }
+
+    .project-kicker {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      color: var(--soft);
+      font-size: 0.84rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .project-kicker strong {
+      color: var(--accent-strong);
+      font-size: 0.95rem;
+    }
+
+    .project-card h3 {
+      font-size: 1.72rem;
+      margin-bottom: 0;
+    }
+
+    .project-card p {
+      max-width: 34rem;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tag-list span {
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(239, 201, 135, 0.14);
+      background: rgba(217, 176, 108, 0.06);
+      color: var(--muted);
+      font-size: 0.84rem;
+      letter-spacing: 0.04em;
+    }
+
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .project-link::after {
+      content: "->";
+      color: var(--accent);
+    }
+
+    .footer {
+      position: relative;
+      padding: 54px 0 72px;
+    }
+
+    .footer-shell {
+      width: var(--content-width);
+      margin: 0 auto;
+      padding: 26px 32px;
+      border-radius: 999px;
+      border: 1px solid rgba(239, 201, 135, 0.14);
+      background:
+        linear-gradient(180deg, rgba(86, 53, 34, 0.32), rgba(15, 10, 9, 0.76)),
+        rgba(18, 13, 11, 0.34);
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.22);
+    }
+
+    .footer-shell strong {
+      color: var(--text);
+      letter-spacing: 0.08em;
+    }
+
+    .name-wordmark-footer {
+      --name-size: 1rem;
+      --name-gap: 0.03em;
+    }
+
+    .footer-note {
+      font-size: 0.92rem;
+      line-height: 1.6;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes drift {
+      0%,
+      100% {
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+      50% {
+        transform: translate3d(18px, -16px, 0) scale(1.05);
+      }
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(22px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes titleReveal {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+        letter-spacing: 0.16em;
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+        letter-spacing: 0.08em;
+      }
+    }
+
+    @keyframes portraitFloat {
+      0%,
+      100% {
+        transform: translate3d(0, 0, 0);
+      }
+      50% {
+        transform: translate3d(0, -10px, 0);
+      }
+    }
+
+    @media (max-width: 1024px) {
+      .site-header {
+        top: 20px;
+        padding-inline: 20px;
+      }
+
+      .hero {
+        padding-top: 162px;
+        padding-bottom: 110px;
+      }
+
+      .hero-inner {
+        grid-template-columns: minmax(0, 1fr) minmax(280px, 360px);
+        gap: 28px;
+      }
+
+      .menu-panel {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+
+      .menu-preview {
+        padding-left: 0;
+        padding-top: 22px;
+        border-left: 0;
+        border-top: 1px solid rgba(238, 205, 149, 0.12);
+      }
+
+      .experience-grid,
+      .works-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .competition-card,
+      .competition-card.featured {
+        flex-basis: min(500px, 74vw);
+      }
+
+      .section-shell {
+        padding: 42px 32px;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .site-header {
+        top: 16px;
+        padding-inline: 14px;
+      }
+
+      .hero {
+        min-height: auto;
+        padding: 186px 0 120px;
+      }
+
+      .hero-inner {
+        grid-template-columns: 1fr;
+        gap: 26px;
+      }
+
+      .hero-waves {
+        opacity: 0.72;
+      }
+
+      .hero-title {
+        font-size: 1rem;
+      }
+
+      .name-wordmark-hero {
+        --name-size: clamp(4.2rem, 21vw, 6.8rem);
+      }
+
+      .hero-meta {
+        letter-spacing: 0.14em;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .hero-portrait-wrap {
+        justify-self: center;
+        width: min(100%, 360px);
+      }
+
+      .header-brand {
+        min-height: 56px;
+        padding-right: 12px;
+      }
+
+      .header-brand-copy > span {
+        display: none;
+      }
+
+      .menu-toggle {
+        width: 56px;
+        height: 56px;
+        border-radius: 18px;
+      }
+
+      .menu-overlay {
+        padding-top: 92px;
+      }
+
+      .menu-panel {
+        padding: 24px 20px;
+        border-radius: 28px;
+      }
+
+      .menu-list {
+        gap: 8px;
+      }
+
+      .menu-link {
+        grid-template-columns: 40px minmax(0, 1fr);
+        gap: 12px;
+      }
+
+      .menu-link-text {
+        font-size: clamp(2.4rem, 13vw, 4.2rem);
+      }
+
+      .menu-preview-card {
+        padding: 20px;
+      }
+
+      .button {
+        width: 100%;
+      }
+
+      .competition-stage {
+        height: auto;
+        overflow-x: auto;
+        overflow-y: visible;
+        padding-bottom: 8px;
+      }
+
+      .competition-track {
+        min-height: 520px;
+        padding-inline: 20px;
+      }
+
+      .competition-card,
+      .competition-card.featured {
+        flex-basis: min(84vw, 440px);
+        min-height: 520px;
+      }
+
+      .footer-shell {
+        border-radius: 28px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      :root {
+        --content-width: min(100vw - 28px, 1180px);
+      }
+
+      .hero {
+        padding-top: 168px;
+        padding-bottom: 96px;
+      }
+
+      .hero-waves {
+        opacity: 0.5;
+      }
+
+      .container {
+        padding-inline: 12px;
+      }
+
+      .hero-inner {
+        padding-left: 0;
+      }
+
+      .hero-portrait-wrap {
+        width: min(100%, 300px);
+      }
+
+      .hero-portrait-caption {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .hero-title {
+        font-size: 1rem;
+      }
+
+      .name-wordmark-hero {
+        --name-size: clamp(3.6rem, 18vw, 4.9rem);
+        --name-gap: 0.08rem;
+      }
+
+      .hero-title-note {
+        letter-spacing: 0.24em;
+        font-size: 0.72rem;
+      }
+
+      .hero-scroll {
+        bottom: 24px;
+        font-size: 0.68rem;
+        letter-spacing: 0.18em;
+      }
+
+      .header-brand {
+        padding-left: 10px;
+      }
+
+      .header-brand-copy > strong {
+        font-size: 0.92rem;
+      }
+
+      .header-brand-mark {
+        min-width: 74px;
+        height: 38px;
+        padding-inline: 12px;
+      }
+
+      .menu-overlay {
+        padding: 84px 12px 18px;
+      }
+
+      .menu-link-kicker {
+        font-size: 0.78rem;
+        letter-spacing: 0.16em;
+      }
+
+      .menu-preview-desc {
+        font-size: 0.94rem;
+        line-height: 1.75;
+      }
+
+      .competition-section {
+        padding-top: 104px;
+        padding-bottom: 74px;
+      }
+
+      .competition-track {
+        gap: 18px;
+        min-height: 460px;
+        padding-inline: 12px;
+      }
+
+      .competition-card,
+      .competition-card.featured {
+        flex-basis: 88vw;
+        min-height: 460px;
+        padding: 26px;
+      }
+
+      .competition-card h3 {
+        font-size: 1.72rem;
+      }
+
+      .section {
+        padding: 92px 0;
+      }
+
+      .section-shell {
+        padding: 34px 22px;
+      }
+
+      .card,
+      .project-card {
+        min-height: auto;
+        padding: 26px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-shell">
+      <a class="brand" href="#top" aria-label="Back to top">
+        <span class="brand-mark" aria-hidden="true">
+          <span class="name-wordmark name-wordmark-brand">
+            <span class="name-char name-char-jiang">蒋</span>
+            <span class="name-char name-char-yi">一</span>
+            <span class="name-char name-char-chang">畅</span>
+          </span>
+        </span>
+        <span class="brand-text">
+          <strong aria-label="蒋一畅">
+            <span class="name-wordmark name-wordmark-nav" aria-hidden="true">
+              <span class="name-char name-char-jiang">蒋</span>
+              <span class="name-char name-char-yi">一</span>
+              <span class="name-char name-char-chang">畅</span>
+            </span>
+          </strong>
+          <span>Personal Website &middot; AI / Web / Data</span>
+        </span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a class="nav-link active" href="#top">Home</a></li>
+          <li><a class="nav-link" href="#campus">About</a></li>
+          <li><a class="nav-link" href="#contests">Contests</a></li>
+          <li><a class="nav-link" href="#works">Works</a></li>
+        </ul>
+      </nav>
+      <a class="nav-cta" href="#works">Explore</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="top">
+      <div class="hero-backdrop" aria-hidden="true">
+        <svg class="hero-waves" id="heroWaves" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <div class="terrain"></div>
+      </div>
+
+      <div class="container hero-inner">
+        <div class="hero-copy">
+        <p class="hero-meta">应用统计 · AI 探索 · Web 开发</p>
+        <h1 class="hero-title" aria-label="蒋一畅">
+          <span class="name-wordmark name-wordmark-hero" aria-hidden="true">
+            <span class="name-char name-char-jiang">蒋</span>
+            <span class="name-char name-char-yi">一</span>
+            <span class="name-char name-char-chang">畅</span>
+          </span>
+          <span class="hero-title-note">JIANG YICHANG</span>
+        </h1>
+        <p class="hero-lead">
+          来自赤峰大学应用统计专业，持续探索 AI、Web 交互与数据分析的结合方式。
+          我希望把想法做成真正可被看见、可被使用、也有审美完成度的作品。
+        </p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#campus">了解我</a>
+          <a class="button button-secondary" href="#works">查看作品</a>
+        </div>
+        <div class="hero-tags" aria-label="个人标签">
+          <span class="hero-tag">Web 开发</span>
+          <span class="hero-tag">AI 应用</span>
+          <span class="hero-tag">小程序实践</span>
+          <span class="hero-tag">数据分析</span>
+        </div>
+        </div>
+        <figure class="hero-portrait-wrap" aria-label="蒋一畅头像">
+          <div class="hero-portrait-card">
+            <div class="hero-portrait-frame">
+              <img class="hero-portrait-image" src="./卡通头像正脸.png" alt="蒋一畅正脸头像">
+              <figcaption class="hero-portrait-caption">
+                <div>
+                  <strong>Portrait</strong>
+                  <span>Creative Profile</span>
+                </div>
+                <span class="hero-portrait-badge">Front View</span>
+              </figcaption>
+            </div>
+          </div>
+        </figure>
+      </div>
+
+      <a class="hero-scroll" href="#campus">Scroll</a>
+    </section>
+
+    <section class="section" id="campus">
+      <div class="container">
+        <div class="section-shell reveal">
+          <div class="section-header">
+            <p class="section-label">About Me</p>
+            <h2 class="section-title">校园经历不只是履历，更是把兴趣做成行动的过程。</h2>
+            <p class="section-desc">
+              我把校园中的组织协作、竞赛训练和技术探索，当作能力持续生长的三个坐标。
+              它们分别塑造了我的表达、拆解问题和把创意落地的方式。
+            </p>
+          </div>
+
+          <div class="experience-grid">
+            <article class="card reveal">
+              <span class="card-index">01</span>
+              <h3>大学生自律委员会</h3>
+              <p class="card-subtitle">秘书处干事</p>
+              <p>
+                参与活动策划、流程协调与信息整理，在具体执行中锻炼沟通能力、
+                时间管理和多任务协同能力，也让我更理解团队配合的重要性。
+              </p>
+            </article>
+
+            <article class="card reveal">
+              <span class="card-index">02</span>
+              <h3>数学建模训练</h3>
+              <p class="card-subtitle">问题拆解与分析</p>
+              <p>
+                通过建模训练和竞赛实践，逐步建立起从现实问题抽象模型、
+                到数据处理、结果表达的完整思路，增强了逻辑思维和分析能力。
+              </p>
+            </article>
+
+            <article class="card reveal">
+              <span class="card-index">03</span>
+              <h3>AI 与技术探索</h3>
+              <p class="card-subtitle">持续学习中</p>
+              <p>
+                关注 AI API、智能交互和前端体验设计，尝试把 Web、数据与智能能力结合，
+                做出更自然、更实用也更有表达感的数字作品。
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section competition-section" id="contests">
+      <div class="container competition-intro">
+        <div class="section-header reveal">
+          <p class="section-label">Contest Experience</p>
+                    <h2 class="section-title">竞赛</h2>
+          <p class="section-desc">
+            这一段会在滚动时横向展开，展示我目前持续参与和关注的竞赛方向。
+            它不强调夸张的成绩堆叠，而是更聚焦于问题拆解、建模分析、数据表达和 AI 落地这些真实积累下来的能力。
+          </p>
+        </div>
+      </div>
+
+      <div class="competition-stage" data-competition-scroll>
+        <div class="competition-track" data-competition-track>
+          <article class="competition-card featured">
+            <span class="competition-index">01</span>
+            <h3>数学建模竞赛</h3>
+            <p class="competition-subtitle">Modeling · Analysis</p>
+            <p>
+              持续围绕现实问题抽象、模型搭建、结果验证与论文表达进行训练。
+              这类竞赛让我逐渐形成从“理解题目”到“提出可解释方案”的完整思维路径。
+            </p>
+            <div class="competition-points">
+              <span>问题建模</span>
+              <span>论文表达</span>
+              <span>逻辑推演</span>
+            </div>
+          </article>
+
+          <article class="competition-card">
+            <span class="competition-index">02</span>
+            <h3>数据分析案例赛</h3>
+            <p class="competition-subtitle">Data Storytelling</p>
+            <p>
+              更关注数据清洗、特征理解、图表表达与结论叙事。
+              对我来说，这类经历最大的价值，是学会让数据结果真正变得可读、可解释、可展示。
+            </p>
+            <div class="competition-points">
+              <span>数据清洗</span>
+              <span>可视化</span>
+              <span>结果表达</span>
+            </div>
+          </article>
+
+          <article class="competition-card">
+            <span class="competition-index">03</span>
+            <h3>AI 创新应用挑战</h3>
+            <p class="competition-subtitle">AI Product Practice</p>
+            <p>
+              尝试把模型能力落进更具体的网页产品或交互场景，而不是停留在概念层。
+              这部分和我的个人网站、前端实践以及 API 探索方向是连在一起的。
+            </p>
+            <div class="competition-points">
+              <span>AI API</span>
+              <span>交互设计</span>
+              <span>产品化思维</span>
+            </div>
+          </article>
+
+          <article class="competition-card">
+            <span class="competition-index">04</span>
+            <h3>统计调查与实践类项目</h3>
+            <p class="competition-subtitle">Survey · Statistics</p>
+            <p>
+              结合专业背景，练习问卷设计、样本理解、统计分析与结论整理。
+              它帮助我把课堂里的统计方法，转成更贴近真实问题的解决方式。
+            </p>
+            <div class="competition-points">
+              <span>问卷设计</span>
+              <span>统计分析</span>
+              <span>实证思维</span>
+            </div>
+          </article>
+
+          <article class="competition-card featured">
+            <span class="competition-index">05</span>
+            <h3>持续参赛与能力积累</h3>
+            <p class="competition-subtitle">Ongoing</p>
+            <p>
+              我更看重每一次参赛中真正被磨出来的能力：抗压、协作、快速学习和把复杂问题讲清楚。
+              这也是我想持续补强、并继续写进这个网站里的成长主线。
+            </p>
+            <div class="competition-points">
+              <span>团队协作</span>
+              <span>快速学习</span>
+              <span>持续迭代</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="works">
+      <div class="container">
+        <div class="section-shell reveal">
+          <div class="section-header">
+            <p class="section-label">Selected Works</p>
+            <h2 class="section-title">正在把学习过程，逐步变成可以展示、可以迭代的项目作品。</h2>
+            <p class="section-desc">
+              这些项目覆盖了游戏交互、个人表达与 AI 实验方向。它们不只是练习，
+              也是我对技术审美、用户体验和实际落地能力的一次次尝试。
+            </p>
+          </div>
+
+          <div class="works-grid">
+            <article class="card project-card reveal">
+              <div class="project-top">
+                <div class="project-kicker">
+                  <span>Project</span>
+                  <strong>01</strong>
+                </div>
+                <h3>飞机大战</h3>
+                <p>
+                  一个基于 Web 的射击游戏练习项目，围绕键盘控制、积分反馈、
+                  节奏体验和游戏重开机制展开，重点锻炼原生 JavaScript 交互能力。
+                </p>
+                <div class="tag-list">
+                  <span>JavaScript</span>
+                  <span>Canvas</span>
+                  <span>HTML5</span>
+                </div>
+              </div>
+              <span class="project-link">交互练习项目</span>
+            </article>
+
+            <article class="card project-card reveal">
+              <div class="project-top">
+                <div class="project-kicker">
+                  <span>Project</span>
+                  <strong>02</strong>
+                </div>
+                <h3>个人网站</h3>
+                <p>
+                  以个人展示为核心的静态页面项目，强调视觉氛围、信息层级与品牌感表达，
+                  用更完整的设计语言展示校园经历、作品方向与个人兴趣。
+                </p>
+                <div class="tag-list">
+                  <span>HTML5</span>
+                  <span>CSS3</span>
+                  <span>JavaScript</span>
+                </div>
+              </div>
+              <span class="project-link">当前正在迭代</span>
+            </article>
+
+            <article class="card project-card reveal">
+              <div class="project-top">
+                <div class="project-kicker">
+                  <span>Project</span>
+                  <strong>03</strong>
+                </div>
+                <h3>AI 交互实验</h3>
+                <p>
+                  持续尝试接入不同 AI 能力，探索问答、辅助创作与智能工作流场景，
+                  关注模型能力如何真正融入真实可用的网页产品体验中。
+                </p>
+                <div class="tag-list">
+                  <span>AI API</span>
+                  <span>Node.js</span>
+                  <span>Web App</span>
+                </div>
+              </div>
+              <span class="project-link">能力探索方向</span>
+            </article>
+
+            <article class="card project-card reveal">
+              <div class="project-top">
+                <div class="project-kicker">
+                  <span>Project</span>
+                  <strong>04</strong>
+                </div>
+                <h3>更多作品持续更新</h3>
+                <p>
+                  后续会继续补充更多与前端、数据和 AI 相关的练习项目，
+                  逐步形成更完整的个人作品集与技术成长轨迹。
+                </p>
+                <div class="tag-list">
+                  <span>Coming Soon</span>
+                  <span>Portfolio</span>
+                  <span>In Progress</span>
+                </div>
+              </div>
+              <span class="project-link">持续完善中</span>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section competition-section" id="contests-archive" hidden aria-hidden="true">
+      <div class="container competition-intro">
+        <div class="section-header reveal">
+          <p class="section-label">Contest Experience</p>
+                    <h2 class="section-title">竞赛</h2>
+          <p class="section-desc">
+            这一段会在滚动时横向展开，展示我目前持续参与和关注的竞赛方向。
+            它不强调夸张的成绩堆叠，而是更聚焦于问题拆解、建模分析、数据表达和 AI 落地这些真实积累下来的能力。
+          </p>
+        </div>
+      </div>
+
+      <div class="competition-stage" data-competition-scroll>
+        <div class="competition-track" data-competition-track>
+          <article class="competition-card featured">
+            <span class="competition-index">01</span>
+            <h3>数学建模竞赛</h3>
+            <p class="competition-subtitle">Modeling · Analysis</p>
+            <p>
+              持续围绕现实问题抽象、模型搭建、结果验证与论文表达进行训练。
+              这类竞赛让我逐渐形成从“理解题目”到“提出可解释方案”的完整思维路径。
+            </p>
+            <div class="competition-points">
+              <span>问题建模</span>
+              <span>论文表达</span>
+              <span>逻辑推演</span>
+            </div>
+          </article>
+
+          <article class="competition-card">
+            <span class="competition-index">02</span>
+            <h3>数据分析案例赛</h3>
+            <p class="competition-subtitle">Data Storytelling</p>
+            <p>
+              更关注数据清洗、特征理解、图表表达与结论叙事。
+              对我来说，这类经历最大的价值，是学会让数据结果真正变得可读、可解释、可展示。
+            </p>
+            <div class="competition-points">
+              <span>数据清洗</span>
+              <span>可视化</span>
+              <span>结果表达</span>
+            </div>
+          </article>
+
+          <article class="competition-card">
+            <span class="competition-index">03</span>
+            <h3>AI 创新应用挑战</h3>
+            <p class="competition-subtitle">AI Product Practice</p>
+            <p>
+              尝试把模型能力落进更具体的网页产品或交互场景，而不是停留在概念层。
+              这部分和我的个人网站、前端实践以及 API 探索方向是连在一起的。
+            </p>
+            <div class="competition-points">
+              <span>AI API</span>
+              <span>交互设计</span>
+              <span>产品化思维</span>
+            </div>
+          </article>
+
+          <article class="competition-card">
+            <span class="competition-index">04</span>
+            <h3>统计调查与实践类项目</h3>
+            <p class="competition-subtitle">Survey · Statistics</p>
+            <p>
+              结合专业背景，练习问卷设计、样本理解、统计分析与结论整理。
+              它帮助我把课堂里的统计方法，转成更贴近真实问题的解决方式。
+            </p>
+            <div class="competition-points">
+              <span>问卷设计</span>
+              <span>统计分析</span>
+              <span>实证思维</span>
+            </div>
+          </article>
+
+          <article class="competition-card featured">
+            <span class="competition-index">05</span>
+            <h3>持续参赛与能力积累</h3>
+            <p class="competition-subtitle">Ongoing</p>
+            <p>
+              我更看重每一次参赛中真正被磨出来的能力：抗压、协作、快速学习和把复杂问题讲清楚。
+              这也是我想持续补强、并继续写进这个网站里的成长主线。
+            </p>
+            <div class="competition-points">
+              <span>团队协作</span>
+              <span>快速学习</span>
+              <span>持续迭代</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-shell">
+      <p class="footer-note">Made for building ideas into visible work.</p>
+      <strong>
+        <span class="name-wordmark name-wordmark-footer" aria-label="蒋一畅">
+          <span class="name-char name-char-jiang">蒋</span>
+          <span class="name-char name-char-yi">一</span>
+          <span class="name-char name-char-chang">畅</span>
+        </span>
+        · 个人网站
+      </strong>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/bundled/lenis.min.js"></script>
+  <script>
+    const siteHeader = document.querySelector('.site-header');
+
+    if (siteHeader) {
+      siteHeader.innerHTML = `
+        <a class="header-brand" href="#top" aria-label="Back to top">
+          <span class="header-brand-mark" aria-hidden="true">
+            <span class="name-wordmark name-wordmark-brand">
+              <span class="name-char name-char-jiang">蒋</span>
+              <span class="name-char name-char-yi">一</span>
+              <span class="name-char name-char-chang">畅</span>
+            </span>
+          </span>
+          <span class="header-brand-copy">
+            <strong>蒋一畅</strong>
+            <span>Personal Website &middot; AI / Web / Data</span>
+          </span>
+        </a>
+
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="siteMenu" aria-label="打开导航菜单">
+          <span class="sr-only">打开导航菜单</span>
+          <span class="menu-toggle-lines" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+      `;
+
+      siteHeader.insertAdjacentHTML('afterend', `
+        <div class="menu-overlay" id="siteMenu" aria-hidden="true">
+          <div class="menu-panel" role="dialog" aria-modal="true" aria-label="网站导航">
+            <div class="menu-nav">
+              <p class="menu-caption">Navigation</p>
+              <nav aria-label="Primary navigation">
+                <ul class="menu-list">
+                  <li>
+                    <a
+                      class="nav-link menu-link active"
+                      href="#top"
+                      data-menu-kicker="首页"
+                      data-menu-title="HOME"
+                      data-menu-desc="沉浸式首屏、身份介绍与主视觉入口，会先把你的整体气质传递出来。"
+                      data-menu-tags="首屏,个人介绍,主视觉"
+                    >
+                      <span class="menu-link-kicker">首页</span>
+                      <span class="menu-link-text">HOME</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      class="nav-link menu-link"
+                      href="#campus"
+                      data-menu-kicker="关于"
+                      data-menu-title="ABOUT"
+                      data-menu-desc="查看校园经历、组织协作与持续学习的路径，读到你是怎样一步步长出来的。"
+                      data-menu-tags="校园经历,成长,协作"
+                    >
+                      <span class="menu-link-kicker">关于</span>
+                      <span class="menu-link-text">ABOUT</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      class="nav-link menu-link"
+                      href="#contests"
+                      data-menu-kicker="竞赛"
+                      data-menu-title="CONTEST"
+                      data-menu-desc="横向展开的竞赛成长轨迹，会把建模、分析、表达和实践串成一条能力线。"
+                      data-menu-tags="竞赛,成长轨迹,建模分析"
+                    >
+                      <span class="menu-link-kicker">竞赛</span>
+                      <span class="menu-link-text">CONTEST</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      class="nav-link menu-link"
+                      href="#works"
+                      data-menu-kicker="作品"
+                      data-menu-title="WORKS"
+                      data-menu-desc="进入作品区，看更完整的项目表达、界面尝试和 AI / Web 的落地成果。"
+                      data-menu-tags="作品集,项目展示,Web AI"
+                    >
+                      <span class="menu-link-kicker">作品</span>
+                      <span class="menu-link-text">WORKS</span>
+                    </a>
+                  </li>
+                </ul>
+              </nav>
+            </div>
+
+            <aside class="menu-preview">
+              <div>
+                <p class="menu-preview-label" id="menuPreviewLabel">首页</p>
+                <h2 class="menu-preview-title" id="menuPreviewTitle">HOME</h2>
+                <p class="menu-preview-desc" id="menuPreviewDesc">
+                  沉浸式首屏、身份介绍与主视觉入口，会先把你的整体气质传递出来。
+                </p>
+              </div>
+
+              <div class="menu-preview-card">
+                <p class="menu-preview-meta">Section Preview</p>
+                <div class="menu-preview-tags" id="menuPreviewTags">
+                  <span>首屏</span>
+                  <span>个人介绍</span>
+                  <span>主视觉</span>
+                </div>
+                <a class="menu-preview-button" id="menuPreviewButton" href="#top">进入这一部分</a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      `);
+    }
+
+    const revealElements = document.querySelectorAll('.reveal');
+    const navLinks = document.querySelectorAll('.nav-link');
+    const sections = document.querySelectorAll('section[id]');
+    const heroSection = document.querySelector('.hero');
+    const heroWaves = document.getElementById('heroWaves');
+    const competitionStage = document.querySelector('[data-competition-scroll]');
+    const competitionTrack = document.querySelector('[data-competition-track]');
+    const menuToggle = document.querySelector('.menu-toggle');
+    const menuOverlay = document.querySelector('.menu-overlay');
+    const menuLinks = document.querySelectorAll('.menu-link');
+    const menuPreviewLabel = document.getElementById('menuPreviewLabel');
+    const menuPreviewTitle = document.getElementById('menuPreviewTitle');
+    const menuPreviewDesc = document.getElementById('menuPreviewDesc');
+    const menuPreviewTags = document.getElementById('menuPreviewTags');
+    const menuPreviewButton = document.getElementById('menuPreviewButton');
+
+    let lenis = null;
+
+    if (window.Lenis) {
+      lenis = new window.Lenis({
+        duration: 1.05,
+        smoothWheel: true,
+        smoothTouch: false
+      });
+
+      const raf = (time) => {
+        lenis.raf(time);
+        requestAnimationFrame(raf);
+      };
+
+      requestAnimationFrame(raf);
+    }
+
+    const updateMenuPreview = (link) => {
+      if (!link || !menuPreviewLabel || !menuPreviewTitle || !menuPreviewDesc || !menuPreviewTags || !menuPreviewButton) {
+        return;
+      }
+
+      menuPreviewLabel.textContent = link.dataset.menuKicker || '';
+      menuPreviewTitle.textContent = link.dataset.menuTitle || '';
+      menuPreviewDesc.textContent = link.dataset.menuDesc || '';
+      menuPreviewButton.setAttribute('href', link.getAttribute('href') || '#top');
+
+      const tags = (link.dataset.menuTags || '')
+        .split(',')
+        .map((item) => item.trim())
+        .filter(Boolean);
+
+      menuPreviewTags.innerHTML = tags.map((tag) => `<span>${tag}</span>`).join('');
+    };
+
+    const syncMenuPreviewWithActiveLink = () => {
+      const activeLink = document.querySelector('.menu-link.active') || menuLinks[0];
+
+      if (activeLink) {
+        updateMenuPreview(activeLink);
+      }
+    };
+
+    const setMenuOpen = (isOpen) => {
+      if (!menuOverlay || !menuToggle) {
+        return;
+      }
+
+      menuOverlay.classList.toggle('is-open', isOpen);
+      menuOverlay.setAttribute('aria-hidden', String(!isOpen));
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      document.body.classList.toggle('menu-open', isOpen);
+
+      if (lenis) {
+        if (isOpen) {
+          lenis.stop();
+        } else {
+          lenis.start();
+        }
+      }
+
+      if (isOpen) {
+        syncMenuPreviewWithActiveLink();
+      }
+    };
+
+    if (menuToggle && menuOverlay) {
+      menuToggle.addEventListener('click', () => {
+        const isOpen = menuOverlay.classList.contains('is-open');
+        setMenuOpen(!isOpen);
+      });
+
+      menuOverlay.addEventListener('click', (event) => {
+        if (event.target === menuOverlay) {
+          setMenuOpen(false);
+        }
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && menuOverlay.classList.contains('is-open')) {
+          setMenuOpen(false);
+        }
+      });
+    }
+
+    menuLinks.forEach((link) => {
+      ['mouseenter', 'focus'].forEach((eventName) => {
+        link.addEventListener(eventName, () => updateMenuPreview(link));
+      });
+
+      link.addEventListener('click', () => {
+        setMenuOpen(false);
+      });
+    });
+
+    syncMenuPreviewWithActiveLink();
+
+    if (window.gsap && window.ScrollTrigger) {
+      window.gsap.registerPlugin(window.ScrollTrigger);
+
+      if (lenis) {
+        lenis.on('scroll', window.ScrollTrigger.update);
+      }
+
+      if (competitionStage && competitionTrack) {
+        const matchMedia = window.gsap.matchMedia();
+
+        matchMedia.add('(min-width: 821px)', () => {
+          const tween = window.gsap.to(competitionTrack, {
+            x: () => -Math.max(competitionTrack.scrollWidth - window.innerWidth + 72, 0),
+            ease: 'none',
+            scrollTrigger: {
+              trigger: competitionStage,
+              start: 'top top',
+              end: () => `+=${Math.max(competitionTrack.scrollWidth - window.innerWidth + window.innerHeight * 0.45, window.innerHeight * 1.2)}`,
+              scrub: 1,
+              pin: true,
+              anticipatePin: 1,
+              invalidateOnRefresh: true
+            }
+          });
+
+          return () => {
+            tween.scrollTrigger.kill();
+            tween.kill();
+            window.gsap.set(competitionTrack, { clearProps: 'transform' });
+          };
+        });
+      }
+    }
+
+    if (heroSection && heroWaves) {
+      const svgNamespace = 'http://www.w3.org/2000/svg';
+      const waveState = {
+        width: 0,
+        height: 0,
+        lines: [],
+        mouse: {
+          x: -9999,
+          y: -9999,
+          active: false,
+          velocityX: 0,
+          velocityY: 0
+        }
+      };
+
+      const buildSmoothPath = (points) => {
+        if (!points.length) {
+          return '';
+        }
+
+        let path = `M ${points[0].x.toFixed(2)} ${points[0].y.toFixed(2)}`;
+
+        for (let index = 1; index < points.length - 1; index += 1) {
+          const current = points[index];
+          const next = points[index + 1];
+          const controlX = ((current.x + next.x) / 2).toFixed(2);
+          const controlY = ((current.y + next.y) / 2).toFixed(2);
+
+          path += ` Q ${current.x.toFixed(2)} ${current.y.toFixed(2)} ${controlX} ${controlY}`;
+        }
+
+        const penultimate = points[points.length - 2];
+        const last = points[points.length - 1];
+        path += ` Q ${penultimate.x.toFixed(2)} ${penultimate.y.toFixed(2)} ${last.x.toFixed(2)} ${last.y.toFixed(2)}`;
+
+        return path;
+      };
+
+      const buildWaveLines = () => {
+        const bounds = heroSection.getBoundingClientRect();
+        const width = Math.max(bounds.width, window.innerWidth);
+        const height = Math.max(bounds.height, window.innerHeight * 0.92);
+        const lineCount = window.innerWidth < 640 ? 38 : 72;
+        const pointCount = window.innerWidth < 640 ? 24 : 44;
+        const startY = height * 0.36;
+        const endY = height * 0.96;
+
+        waveState.width = width;
+        waveState.height = height;
+        waveState.lines = [];
+
+        heroWaves.setAttribute('viewBox', `0 0 ${width} ${height}`);
+        heroWaves.innerHTML = '';
+
+        const verticalSpacing = (endY - startY) / Math.max(lineCount - 1, 1);
+
+        for (let lineIndex = 0; lineIndex < lineCount; lineIndex += 1) {
+          const baseY = startY + verticalSpacing * lineIndex;
+          const depthProgress = lineIndex / Math.max(lineCount - 1, 1);
+          const amplitude = 4 + depthProgress * 15;
+          const secondaryAmplitude = 2 + depthProgress * 8;
+          const pathOffset = lineIndex * 0.34;
+          const path = document.createElementNS(svgNamespace, 'path');
+          path.setAttribute('class', 'hero-wave-path');
+          path.style.opacity = `${0.1 + depthProgress * 0.34}`;
+          path.style.strokeWidth = `${0.44 + depthProgress * 0.42}`;
+          heroWaves.appendChild(path);
+
+          const points = [];
+
+          for (let pointIndex = 0; pointIndex <= pointCount; pointIndex += 1) {
+            const progress = pointIndex / pointCount;
+            const x = width * progress;
+            const duneShape =
+              Math.sin(progress * Math.PI * (1.18 + depthProgress * 0.26) + pathOffset) * amplitude +
+              Math.sin(progress * Math.PI * 6.2 + lineIndex * 0.18) * secondaryAmplitude +
+              Math.cos(progress * Math.PI * 3.4 - lineIndex * 0.14) * (1.4 + depthProgress * 3.2);
+            const horizonLift = Math.sin(progress * Math.PI) * depthProgress * 5.5;
+            const originY = baseY + duneShape + horizonLift;
+
+            points.push({
+              x,
+              y: originY,
+              originX: x,
+              originY,
+              velocityX: 0,
+              velocityY: 0
+            });
+          }
+
+          waveState.lines.push({
+            path,
+            points,
+            force: 0.75 + depthProgress * 1.25,
+            drift: 0.4 + depthProgress * 0.7
+          });
+        }
+      };
+
+      const animateWaves = () => {
+        const radius = Math.max(120, waveState.width * 0.08);
+        const spring = 0.065;
+        const damping = 0.87;
+        const xSpring = 0.052;
+        const xDamping = 0.83;
+        const time = performance.now() * 0.001;
+
+        waveState.lines.forEach((line, lineIndex) => {
+          line.points.forEach((point, pointIndex) => {
+            if (pointIndex !== 0 && pointIndex !== line.points.length - 1 && waveState.mouse.active) {
+              const dx = waveState.mouse.x - point.x;
+              const dy = waveState.mouse.y - point.y;
+              const distance = Math.hypot(dx, dy);
+
+              if (distance < radius) {
+                const influence = (1 - distance / radius) ** 2;
+                const lateralDirection = point.x < waveState.mouse.x ? -1 : 1;
+                const verticalDirection = point.y < waveState.mouse.y ? -1 : 1;
+                point.velocityY += verticalDirection * influence * line.force * 2.2;
+                point.velocityY += waveState.mouse.velocityY * influence * 0.15;
+                point.velocityX += lateralDirection * influence * line.force * 0.4;
+                point.velocityX += waveState.mouse.velocityX * influence * 0.08;
+              }
+            }
+
+            const driftOffset = Math.sin(time * 0.8 + lineIndex * 0.24 + pointIndex * 0.16) * line.drift;
+            point.velocityY += (point.originY + driftOffset - point.y) * spring;
+            point.velocityY *= damping;
+            point.y += point.velocityY;
+
+            point.velocityX += (point.originX - point.x) * xSpring;
+            point.velocityX *= xDamping;
+            point.x += point.velocityX;
+          });
+
+          line.path.setAttribute('d', buildSmoothPath(line.points));
+        });
+
+        requestAnimationFrame(animateWaves);
+      };
+
+      const updatePointer = (event) => {
+        const bounds = heroSection.getBoundingClientRect();
+        const nextX = event.clientX - bounds.left;
+        const nextY = event.clientY - bounds.top;
+
+        waveState.mouse.velocityX = waveState.mouse.active ? nextX - waveState.mouse.x : 0;
+        waveState.mouse.velocityY = waveState.mouse.active ? nextY - waveState.mouse.y : 0;
+        waveState.mouse.x = nextX;
+        waveState.mouse.y = nextY;
+        waveState.mouse.active = true;
+      };
+
+      heroSection.addEventListener('pointermove', updatePointer);
+      heroSection.addEventListener('pointerleave', () => {
+        waveState.mouse.active = false;
+        waveState.mouse.velocityX = 0;
+        waveState.mouse.velocityY = 0;
+      });
+
+      window.addEventListener('resize', buildWaveLines);
+
+      buildWaveLines();
+      animateWaves();
+    }
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+        }
+      });
+    }, {
+      threshold: 0.18,
+      rootMargin: '0px 0px -12% 0px'
+    });
+
+    revealElements.forEach((element) => revealObserver.observe(element));
+
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) {
+          return;
+        }
+
+        navLinks.forEach((link) => {
+          link.classList.toggle('active', link.getAttribute('href') === `#${entry.target.id}`);
+        });
+
+        if (!menuOverlay || !menuOverlay.classList.contains('is-open')) {
+          syncMenuPreviewWithActiveLink();
+        }
+      });
+    }, {
+      threshold: 0.45
+    });
+
+    sections.forEach((section) => sectionObserver.observe(section));
+
+    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+      anchor.addEventListener('click', (event) => {
+        const targetId = anchor.getAttribute('href');
+        const target = document.querySelector(targetId);
+
+        if (!target) {
+          return;
+        }
+
+        event.preventDefault();
+        const headerOffset = window.innerWidth < 820 ? 88 : 98;
+        const targetTop = target.getBoundingClientRect().top + window.scrollY - headerOffset;
+
+        if (menuOverlay && anchor.closest('.menu-overlay')) {
+          setMenuOpen(false);
+        }
+
+        if (lenis) {
+          lenis.scrollTo(targetTop, {
+            duration: 1.05
+          });
+          return;
+        }
+
+        window.scrollTo({
+          top: targetTop,
+          behavior: 'smooth'
+        });
+      });
+    });
+  </script>
+</body>
+</html>
